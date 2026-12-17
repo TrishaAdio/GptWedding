@@ -1,0 +1,83 @@
+@layer responsive {
+  @container (max-width: 34rem) {
+    .profile-copy { padding-inline: .25rem; }
+  }
+
+  @media (max-width: 63.99rem) {
+    .couple-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .couple-join { display: none; }
+    .profile-card { max-width: 39rem; margin-inline: auto; }
+    .venue-layout { grid-template-columns: 1fr; }
+    .map-frame { min-height: 28rem; }
+    .gallery-item { grid-column: span 6; }
+    .gallery-item--2, .gallery-item--3 { grid-column: span 6; }
+  }
+
+  @media (max-width: 47.99rem) {
+    :root { --section-space: clamp(4.6rem, 18vw, 7rem); }
+    .site-chrome { padding-bottom: .4rem; }
+    .site-mark { width: 2.75rem; height: 2.75rem; }
+    .hero { padding-top: 5.5rem; }
+    .hero-title-wrap { padding-inline: 0; }
+    .hero-title .couple-name { font-size: clamp(3rem, 14.7vw, 5.2rem); }
+    .hero-date { max-width: 22rem; }
+    .hero-date > span { display: none; }
+    .hero-date p { width: 100%; }
+    .scroll-cue { margin-top: 2rem; }
+    .invitation-stage { min-height: auto; }
+    .patri-card, .patri-front, .patri-inside { min-height: 40rem; }
+    .patri-front, .patri-inside { padding: 2.1rem 1.7rem; }
+    .invitation-section .action-row .button { width: 100%; }
+    .countdown { gap: .12rem; }
+    .countdown-unit { min-width: 3.6rem; }
+    .countdown-separator { margin-inline: -.1rem; }
+    .countdown-date { display: grid; text-align: center; }
+    .countdown-date i { display: none; }
+    .events-line { left: 1.2rem; }
+    .event-card, .event-card:nth-of-type(odd), .event-card:nth-of-type(even) { width: calc(100% - 2.4rem); min-height: 0; margin: 0 0 1.2rem 2.4rem; grid-template-columns: 3rem 1fr; }
+    .event-card:nth-of-type(odd)::before, .event-card:nth-of-type(even)::before { width: 1.2rem; left: -1.2rem; right: auto; top: 2.4rem; }
+    .event-index { font-size: 3.5rem; }
+    .event-icon { width: 3rem; height: 3rem; }
+    .event-icon svg { width: 1.7rem; }
+    .venue-tabs { max-width: 100%; border-radius: .8rem; justify-content: flex-start; }
+    .venue-layout { gap: 2rem; }
+    .map-frame { min-height: 29rem; border-radius: var(--radius-md); }
+    .venue-section .action-row .button { width: 100%; }
+    .gallery-grid { display: flex; gap: .75rem; margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gallery-grid::-webkit-scrollbar { display: none; }
+    .gallery-item, .gallery-item--2, .gallery-item--3, .gallery-item:nth-child(n) { flex: 0 0 min(82vw, 21rem); min-height: 28rem; grid-column: auto; scroll-snap-align: center; }
+    .form-grid { grid-template-columns: 1fr; }
+    .field--wide { grid-column: auto; }
+    .rsvp-form { padding-inline: 1rem; }
+    .footer-bottom { display: grid; justify-content: center; }
+    .floating-tools { left: var(--safe-left); right: var(--safe-right); justify-content: flex-end; }
+    .countdown-pill { margin-right: auto; }
+  }
+
+  @media (max-width: 25rem) {
+    .chrome-actions { gap: .3rem; }
+    .language-toggle { padding-inline: .65rem; }
+    .countdown-digits { font-size: 2.35rem; }
+    .countdown-unit { min-width: 3.25rem; }
+    .countdown-separator { font-size: 1.7rem; }
+    .event-card { padding-inline: 1rem; }
+    .event-card { grid-template-columns: 1fr; }
+    .event-icon { margin-bottom: .3rem; }
+  }
+
+  @media (min-width: 64rem) {
+    .profile-card--left { padding-top: 4rem; }
+    .profile-card--right { padding-bottom: 4rem; }
+    .story-item { grid-template-columns: 1fr 5rem 1fr; text-align: right; }
+    .story-item:nth-child(even) { text-align: left; }
+    .story-item > div { grid-column: 1; }
+    .story-item:nth-child(even) > div { grid-column: 3; }
+    .story-node { grid-column: 2; grid-row: 1; margin-inline: auto; }
+    .story-line { left: 50%; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover { transform: translate3d(0, -.15rem, 0); }
+    .chrome-button:hover, .icon-button:hover { border-color: var(--rangta); }
+  }
+}

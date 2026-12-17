@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tools/
+.DS_Store
+*.log
+reports/*.full.json
+reports/*chrome-profile*/
+.kiro/artifacts/

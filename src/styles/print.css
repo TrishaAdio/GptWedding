@@ -1,0 +1,13 @@
+@layer print {
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: #fff; }
+    body > *:not(#app), #app > *:not(main), main > *:not(#invitation) { display: none !important; }
+    #invitation { padding: 0; background: #fff; }
+    #invitation .section-heading, #invitation .section-intro, #invitation .action-row, #invitation .section-fringe { display: none; }
+    .invitation-stage { min-height: 100vh; }
+    .patri-card, .patri-inside { width: 100%; min-height: 100vh; box-shadow: none; }
+    .patri-front { display: none; }
+    .patri-inside { opacity: 1; transform: none; }
+  }
+}

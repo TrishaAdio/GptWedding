@@ -1,0 +1,210 @@
+@layer components {
+  .button {
+    --button-bg: transparent;
+    --button-color: var(--maroon);
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .68rem 1.15rem;
+    border: 1px solid var(--jori);
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-color);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    transition: transform .28s var(--ease-dhak), background-color .28s ease, color .28s ease, border-color .28s ease;
+  }
+
+  .button::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--rangta);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .45s var(--ease-dhak);
+  }
+
+  .button:hover::after { transform: scaleX(1); transform-origin: left; }
+  .button:active { transform: scale(.97); }
+  .button svg, .text-link svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .button--primary { --button-bg: var(--maroon); --button-color: var(--shola); border-color: var(--maroon); }
+  .button--primary:hover { color: var(--night); border-color: var(--rangta); }
+  .button--gold { --button-bg: var(--foil); --button-color: var(--night); border-color: var(--rangta); }
+  .button--outline { --button-bg: transparent; --button-color: var(--maroon); }
+  .button--ghost-light { --button-color: var(--shola); border-color: rgba(255, 248, 236, .35); }
+  .button--ghost-light:hover { color: var(--night); }
+
+  .icon-button {
+    width: 2.9rem;
+    height: 2.9rem;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(255, 248, 236, .32);
+    border-radius: 50%;
+    background: rgba(42, 10, 18, .78);
+    color: var(--shola);
+    cursor: pointer;
+  }
+
+  .icon-button svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+  .action-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 2rem; }
+  .action-row--center { justify-content: center; }
+
+  .section-heading { max-width: 46rem; margin: 0 auto clamp(2.3rem, 5vw, 4rem); text-align: center; }
+  .section-kicker { margin-bottom: .4rem; color: var(--alta); font-size: .92rem; font-weight: 600; }
+  .display-title { color: var(--maroon); font-size: clamp(2.5rem, 1.6rem + 4vw, 5.6rem); line-height: 1.18; }
+  .section-heading--light .display-title { color: var(--shola); }
+  .section-heading--light .section-kicker { color: var(--rangta); }
+  .text-mask { display: block; overflow: hidden; padding-block: .08em .15em; }
+  .heading-ornament { display: flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 1rem; color: var(--jori); }
+  .heading-ornament i { width: clamp(2rem, 7vw, 5rem); height: 1px; background: currentColor; }
+  .heading-ornament b { width: .6rem; height: .6rem; border: 1px solid currentColor; transform: rotate(45deg); }
+  .section-intro { max-width: 42rem; margin: -2rem auto 2.5rem; color: var(--text-soft); text-align: center; }
+
+  .religion-line { color: var(--jori); font-family: var(--display-font); font-size: clamp(1rem, .8rem + .7vw, 1.35rem); }
+  .couple-name { font-family: var(--accent-bn); font-weight: 400; }
+  html[data-locale='en'] .couple-name { font-family: var(--display-en); font-style: italic; font-weight: 600; }
+  html[data-locale='en'] .date-display,
+  html[data-locale='en'] time { font-family: var(--display-en); font-style: italic; }
+
+  .lal-paar {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    width: 100%;
+    height: 2rem;
+    background: url('/media/motifs/lal-paar.svg') center / 20rem 2rem repeat-x;
+  }
+  .lal-paar--top { top: 0; }
+  .lal-paar--bottom { bottom: 0; transform: rotate(180deg); }
+
+  .section-fringe {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    width: 100%;
+    height: 1.2rem;
+    overflow: hidden;
+    background: var(--foil);
+    background-size: 200% 100%;
+  }
+  .section-fringe::after {
+    content: '';
+    position: absolute;
+    inset: .2rem 0;
+    background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(90, 15, 30, .45) 7px 8px);
+  }
+  .section-fringe--top { top: 0; }
+  .section-fringe--bottom { bottom: 0; }
+
+  .site-chrome {
+    position: fixed;
+    z-index: 800;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--safe-top) var(--safe-right) .75rem var(--safe-left);
+    pointer-events: none;
+    transition: transform .5s var(--ease-dhak), opacity .4s ease;
+  }
+  .site-chrome > * { pointer-events: auto; }
+  .site-mark {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 248, 236, .45);
+    border-radius: 50%;
+    background: rgba(42, 10, 18, .72);
+    color: var(--rangta);
+    font-family: var(--display-bn);
+    text-decoration: none;
+  }
+  .site-mark span span { margin-left: -.25rem; color: var(--shola); }
+  .chrome-actions { display: flex; gap: .5rem; }
+  .chrome-button { min-width: 2.9rem; min-height: 2.9rem; }
+  .language-toggle {
+    padding-inline: .9rem;
+    border: 1px solid rgba(255, 248, 236, .32);
+    border-radius: 999px;
+    background: rgba(42, 10, 18, .78);
+    color: var(--shola);
+    cursor: pointer;
+    font-family: var(--body-en);
+    font-size: .8rem;
+    font-weight: 600;
+  }
+
+  .floating-tools {
+    position: fixed;
+    z-index: 780;
+    right: var(--safe-right);
+    bottom: var(--safe-bottom);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    pointer-events: none;
+  }
+  .floating-tools > * { pointer-events: auto; }
+  .countdown-pill {
+    min-height: 2.9rem;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .55rem .9rem;
+    border: 1px solid rgba(232, 208, 138, .4);
+    border-radius: 999px;
+    background: rgba(42, 10, 18, .86);
+    color: var(--shola);
+    text-decoration: none;
+    transform: translateY(5rem);
+    opacity: 0;
+    transition: transform .5s var(--ease-dhak), opacity .35s ease;
+  }
+  .countdown-pill.is-visible { transform: translateY(0); opacity: 1; }
+  .countdown-pill__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--genda); }
+  .countdown-pill strong { color: var(--rangta); }
+  .countdown-pill span:last-child { font-size: .8rem; }
+  .music-button { position: relative; }
+  .music-bars { position: absolute; inset: auto -.15rem -.15rem auto; display: flex; align-items: end; gap: 2px; height: .7rem; }
+  .music-bars i { width: 2px; height: 35%; background: var(--genda); transform-origin: bottom; animation: music-bar .8s ease-in-out infinite alternate; animation-play-state: paused; }
+  .music-bars i:nth-child(2) { height: 100%; animation-delay: -.3s; }
+  .music-bars i:nth-child(3) { height: 65%; animation-delay: -.5s; }
+  .music-button.is-playing .music-bars i { animation-play-state: running; }
+
+  .text-link {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--maroon);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--jori);
+    text-underline-offset: .35rem;
+    cursor: pointer;
+  }
+
+  .map-warning { margin-top: 1rem; color: var(--rangta); font-size: .86rem; }
+
+  html[data-theme='night'] :is(.invitation-section, .couple-section, .events-section, .gallery-section) .display-title { color: var(--shola); }
+  html[data-theme='night'] :is(.invitation-section, .couple-section, .events-section, .gallery-section) .section-kicker { color: var(--rangta); }
+  html[data-theme='night'] .invitation-section .button--outline { color: var(--shola); }
+  html[data-theme='night'] .couple-section :is(.profile-copy h3, .profile-copy blockquote, .story-item h3) { color: var(--rangta); }
+  html[data-theme='night'] .couple-section .story-node { background: var(--night); color: var(--rangta); }
+}

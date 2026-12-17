@@ -1,0 +1,18 @@
+@layer components {
+  .lightbox { position: fixed; z-index: 7000; inset: 0; display: grid; grid-template: auto 1fr auto / auto 1fr auto; gap: .5rem; padding: max(1rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); background: rgba(22, 4, 9, .96); color: var(--shola); opacity: 0; transition: opacity .25s ease; }
+  .lightbox.is-open { opacity: 1; }
+  .lightbox-figure { grid-area: 1 / 1 / 4 / 4; display: grid; place-items: center; margin: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .lightbox-figure picture, .lightbox-figure img { max-width: 100%; max-height: calc(100dvh - 5rem); }
+  .lightbox-figure img { width: auto; height: auto; object-fit: contain; transform: translate3d(0, 0, 0); transition: transform .35s var(--ease-dhak), opacity .25s ease; }
+  .lightbox-control { z-index: 1; width: 3rem; height: 3rem; display: grid; place-items: center; align-self: center; border: 1px solid rgba(255, 248, 236, .35); border-radius: 50%; background: rgba(42, 10, 18, .72); color: var(--shola); cursor: pointer; }
+  .lightbox-control svg { width: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .lightbox-close { grid-area: 1 / 3; align-self: start; }
+  .lightbox-prev { grid-area: 2 / 1; }
+  .lightbox-next { grid-area: 2 / 3; }
+  .lightbox-next svg { transform: rotate(180deg); }
+  .lightbox-caption { z-index: 1; grid-area: 3 / 2; align-self: end; padding: .4rem .8rem; text-align: center; }
+  @media (max-width: 40rem) {
+    .lightbox { grid-template-columns: auto 1fr auto; }
+    .lightbox-control { width: 2.75rem; height: 2.75rem; }
+  }
+}

@@ -1,0 +1,82 @@
+@layer motion {
+  @keyframes line-draw { to { stroke-dashoffset: 0; } }
+  @keyframes hint-bob { 50% { transform: translate3d(0, .25rem, 0); } }
+  @keyframes scroll-dot { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate3d(0, .85rem, 0); opacity: 0; } }
+  @keyframes music-bar { to { transform: scaleY(.25); } }
+  @keyframes smoke-drift { 0% { transform: translate3d(0, 4rem, 0) scaleY(.75); opacity: 0; } 40% { opacity: .35; } 100% { transform: translate3d(1.5rem, -5rem, 0) scaleY(1.2); opacity: 0; } }
+  @keyframes soft-float { 50% { transform: translate3d(0, -.55rem, 0) rotate(2deg); } }
+  @keyframes foil-shift { to { transform: translate3d(50%, 0, 0); } }
+
+  .js [data-reveal='heading'] .text-mask > span,
+  .js [data-reveal='card'],
+  .js [data-reveal='event'],
+  .js [data-reveal='story'],
+  .js [data-reveal='group'] > *,
+  .js [data-reveal='image'] {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+    transition: transform .85s var(--ease-dhak), opacity .65s ease;
+  }
+
+  .js [data-reveal='heading'].is-visible .text-mask > span,
+  .js [data-reveal='card'].is-visible,
+  .js [data-reveal='event'].is-visible,
+  .js [data-reveal='story'].is-visible,
+  .js [data-reveal='group'].is-visible > *,
+  .js [data-reveal='image'].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .js [data-reveal='group'].is-visible > *:nth-child(2) { transition-delay: .08s; }
+  .js [data-reveal='group'].is-visible > *:nth-child(3) { transition-delay: .16s; }
+  .js [data-reveal='group'].is-visible > *:nth-child(4) { transition-delay: .24s; }
+  .js [data-reveal='event']:nth-child(odd), .js [data-couple-card='left'] { transform: translate3d(-2rem, 0, 0); }
+  .js [data-reveal='event']:nth-child(even), .js [data-couple-card='right'] { transform: translate3d(2rem, 0, 0); }
+  .js [data-reveal='event'].is-visible, .js [data-couple-card].is-visible { transform: translate3d(0, 0, 0); }
+
+  .patri-front, .patri-inside { transition: transform 1.05s var(--ease-dhak), opacity .7s ease; }
+  .smoke { animation: smoke-drift 6s ease-in-out infinite; }
+  .smoke--two { animation-delay: -3s; }
+  main > section:not(.is-in-view) .smoke,
+  main > section:not(.is-in-view) .rsvp-flower,
+  main > section:not(.is-in-view) .music-bars i,
+  main > section:not(.is-in-view) .section-fringe::before { animation-play-state: paused; }
+
+  html[data-tier='high'] .section-fringe { position: absolute; }
+  html[data-tier='high'] .section-fringe::before { content: ''; position: absolute; inset: 0; width: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translate3d(-100%, 0, 0); animation: foil-shift 4s ease-in-out infinite; }
+  html[data-tier='high'] .couple-section::before,
+  html[data-tier='high'] .couple-section::after,
+  html[data-tier='high'] .rsvp-flower { animation: soft-float 5s ease-in-out infinite; }
+  html[data-tier='high'] .rsvp-flower--two { animation-delay: -2.5s; }
+
+  .custom-cursor { display: none; }
+
+  @media (pointer: fine) and (min-width: 64rem) {
+    html[data-tier='high'] .custom-cursor { position: fixed; z-index: 6000; left: 0; top: 0; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border: 1px solid rgba(201, 162, 75, .7); border-radius: 50%; pointer-events: none; opacity: 0; transform: translate3d(-50%, -50%, 0); transition: width .25s ease, height .25s ease, opacity .25s ease; }
+    html[data-tier='high'] .custom-cursor span { width: .25rem; height: .25rem; border-radius: 50%; background: var(--alta); }
+    html[data-tier='high'] .custom-cursor.is-visible { opacity: 1; }
+    html[data-tier='high'] .custom-cursor.is-active { width: 3.4rem; height: 3.4rem; }
+  }
+
+  html[data-tier='low'] .smoke,
+  html[data-tier='low'] .diya-glow,
+  html[data-tier='low'] .floating-petal,
+  html[data-tier='low'] .petal-canvas,
+  html[data-tier='low'] .rsvp-flower { display: none; }
+
+  html[data-tier='low'] .patri-front { display: none; }
+  html[data-tier='low'] .patri-inside { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    .js [data-reveal], .js [data-reveal] > *, .patri-inside { opacity: 1 !important; transform: none !important; }
+    .intro-gate.is-opening { display: none; }
+    .gate-door { transition: none; }
+  }
+}
