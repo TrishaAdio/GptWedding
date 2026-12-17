@@ -1,4 +1,4 @@
-const CACHE = 'daker-saaj-v1';
+const CACHE = 'daker-saaj-v2';
 const CORE = ['./', './manifest.webmanifest', './media/favicon.svg'];
 
 self.addEventListener('install', (event) => {
